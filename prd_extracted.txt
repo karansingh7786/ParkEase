@@ -1,0 +1,174 @@
+
+🅿  ParkEase
+Smart Parking Finder & Reservation System
+Product Requirements Document
+Hackathon Submission Edition  |  Version 2.0
+Designed for Urban Cities — Mumbai & Beyond
+
+
+1. Product Overview
+ParkEase is an end-to-end smart parking platform designed for high-density Indian cities. It enables drivers to discover, reserve, and pay for parking through a unified mobile and web application, while giving municipal authorities and private operators a powerful admin dashboard to manage zones, revenue, and enforcement — all in real time.
+
+
+2. Problem Statement
+Urban parking in Indian megacities like Mumbai is a deeply broken ecosystem — one that costs citizens time, money, and wellbeing every single day.
+
+2.1 Core Problems
+Drivers spend 20–30 minutes per trip searching for available parking during peak hours, contributing directly to traffic congestion.
+No centralized digital system aggregates real-time slot availability across municipal buildings and roadside zones.
+Parking charges are inconsistently displayed. Users are frequently overcharged, and cash transactions leave no audit trail.
+Manual attendant systems are slow, error-prone, and vulnerable to revenue leakage — municipalities lose an estimated 30–40% of collections.
+There is no reservation system, so peak-hour parking remains unpredictable, forcing drivers to 'circle the block' repeatedly.
+
+2.2 Quantified Impact — Mumbai
+
+3. Market Context
+
+Key Market Drivers
+India's Smart Cities Mission allocates significant funds for digital urban infrastructure — creating direct procurement opportunities for platforms like ParkEase.
+Mumbai's registered vehicle population grew 8% YoY in 2023, intensifying the parking demand-supply gap.
+UPI has crossed 10 billion monthly transactions — making digital parking payment effortless for Indian users.
+ANPR hardware costs have dropped ~60% over 5 years, making zone-level deployment commercially viable for startups.
+
+4. Proposed Solution
+ParkEase delivers an integrated solution across three operational pillars:
+
+
+
+
+5. Target Users / User Personas
+Persona 1 — The Daily Commuter
+
+Persona 2 — The Weekend Shopper
+
+Persona 3 — The Zone Manager (Admin)
+
+6. Core Features
+6.1 User-Facing Mobile App
+
+6.2 Admin Web Dashboard
+
+7. MVP Scope — Hackathon Build
+The hackathon MVP is scoped to demonstrate the complete end-to-end parking flow within 24–48 hours of development time. The goal is a working prototype that proves the core value proposition: find → reserve → verify → pay.
+
+
+7.1 In Scope — MVP Features
+
+7.2 Out of Scope (Post-Hackathon)
+iOS application (Android-only for MVP)
+Dynamic/surge pricing algorithm
+Physical ANPR hardware integration (demo uses image upload)
+Multi-city rollout and multi-language support
+EV charging slot integration
+In-app dispute resolution workflow
+WhatsApp / USSD booking for feature phones
+
+8. User Flow
+The following step-by-step flow describes the complete journey a driver takes — from searching for parking to completing payment.
+
+8.1 Step-by-Step Driver Flow
+
+8.2 Reservation Auto-Expiry Flow
+Driver initiates reservation → 15-minute countdown begins.
+At T–2 minutes: push notification warning sent to driver.
+At T=0 with no ANPR entry detected: reservation released automatically.
+Slot status reverts to 'Available'. Driver notified of expiry.
+Driver may re-book if slot is still available.
+
+8.3 Admin Flow
+Admin logs into web dashboard via OTP authentication.
+Views live occupancy heatmap across all assigned zones.
+Reviews revenue report for the day / week / month.
+Checks penalty queue — views flagged vehicles, sends notices, marks resolved.
+Updates slot count or pricing for a zone (e.g., for a public event).
+Downloads revenue report in CSV for municipal accounting.
+
+9. System Architecture
+ParkEase follows a cloud-native, layered microservices architecture. Each component is independently deployable, enabling the team to iterate rapidly during the hackathon and scale individual bottlenecks post-launch.
+
+9.1 Architecture Layers
+
+9.2 Component Interaction Flow
+The following describes how system components interact for a complete parking session:
+
+
+
+
+
+
+9.3 Data Flow Diagram (Textual)
+
+10. Technology Stack
+The ParkEase technology stack has been selected to maximise developer velocity during the hackathon, ensure production-readiness post-launch, and minimise cost at the MVP stage.
+
+10.1 Frontend — React.js
+
+10.2 Backend — Python FastAPI
+
+10.3 Database — PostgreSQL
+
+10.4 AI Module — Number Plate Detection (OpenCV + YOLO)
+The ANPR (Automatic Number Plate Recognition) module is the core differentiator of ParkEase. It runs as an independent Python microservice.
+
+
+10.5 Maps Integration — Google Maps API
+
+10.6 Payments — UPI Integration via Razorpay
+
+10.7 Cloud Infrastructure — AWS / GCP
+
+
+11. Competitive Advantage
+While several parking apps exist in India and globally, ParkEase is the only platform that combines real-time discovery, temporary reservation, ANPR-based verification, and automated penalty enforcement in a single, India-native, municipal-grade solution.
+
+11.1 Feature Comparison Matrix
+
+11.2 Key Differentiators — Explained
+
+1.  ANPR-First, Human-Free Gate Operation
+Existing Indian parking apps (including Park+) still rely on attendants to manually confirm arrivals. ParkEase eliminates the human at the gate entirely — OpenCV + YOLO reads the plate and the system confirms or denies entry automatically. This removes the primary source of revenue leakage and user friction.
+
+2.  Integrated Penalty Enforcement — Unique in India
+No existing Indian parking app has a built-in, automated penalty generation system. ParkEase's Penalty Engine logs every vehicle that exits without payment and generates a digital penalty notice linked to the vehicle's registration number — similar to how traffic e-challans work. This makes the platform viable for municipal bodies who need an enforcement mechanism, not just a booking tool.
+
+3.  Municipal-Grade Admin Dashboard
+ParkEase is designed from day one to serve government bodies — MCGM, Smart City SPVs, and parking zone contractors. The admin dashboard provides revenue audit trails, zone-level analytics, and role-based access control that no consumer parking app currently offers. This positions ParkEase as infrastructure software, not just a consumer app.
+
+4.  Open-Source AI Stack — Low Cost, High Customisability
+By building the ANPR module on OpenCV and YOLOv8 (both open-source), ParkEase avoids expensive proprietary ANPR licensing fees that competitors or traditional vendors pay. The model can be fine-tuned on Indian plate formats (high/low security plates, regional variations) at zero incremental cost — a critical advantage as the platform scales to multiple cities.
+
+5.  Full-Stack, Single Platform — No Integration Gaps
+Users of Park+ must often use a separate navigation app, a separate payment app, and deal with a human attendant — ParkEase is a single app from map discovery to digital receipt. This end-to-end ownership of the user experience eliminates drop-off points and builds loyalty.
+
+
+12. Business Model
+
+13. Implementation Roadmap
+
+14. Risks & Mitigations
+
+15. Expected Impact
+
+16. Future Scope
+16.1 Product Extensions
+EV Charging Integration — Reserve EV-capable slots; display charger speed and availability alongside regular slots.
+WhatsApp Booking — Reserve parking via WhatsApp chat for users without smartphones; critical for India's digital inclusion mandate.
+AI-Driven Dynamic Pricing — Surge pricing during peak hours; discount pricing during off-peak periods to maximise utilisation.
+Loyalty & Rewards — Cashback, points, and monthly pass subscriptions for high-frequency users.
+Corporate Parking Management — Dedicated employee parking allocations with monthly billing for enterprise clients.
+Android Auto / Apple CarPlay — Navigate directly to reserved slot without touching the phone.
+
+16.2 Geographic Expansion
+Phase 4 targets Pune, Bengaluru, Hyderabad, Chennai, and Delhi NCR — all active Smart City Mission participants.
+International expansion to South and Southeast Asia: Colombo, Dhaka, Kathmandu — cities with comparable urban density challenges.
+
+16.3 Platform & Data Layer
+Open API — Allow third-party navigation apps (Ola Maps, MapMyIndia) to embed ParkEase live slot data.
+Urban Mobility Analytics — Sell anonymised occupancy trend data to city planners and infrastructure investors.
+VAHAN + DigiLocker Integration — Auto-verify vehicle ownership during onboarding to prevent fraudulent reservations.
+Predictive Availability — ML model to forecast zone availability 30–60 minutes ahead, enabling smarter trip planning.
+
+16.4 Hardware Innovation
+IoT Slot Sensors — In-ground ultrasonic sensors per slot for 100% slot-level accuracy, complementing camera-based counting.
+Automated Barrier Integration — Fully unmanned, ParkEase-controlled barrier systems eliminating all attendant dependency.
+Solar-Powered Camera Units — Reduce operational cost in zones with unreliable power infrastructure.
